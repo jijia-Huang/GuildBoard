@@ -35,3 +35,13 @@ Thumbs.db
 
 # GuildBoard runtime data
 guildboard_tasks.json
+
+# Frontend (Tauri + React)
+frontend/node_modules/
+frontend/dist/
+frontend/src-tauri/target/
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/

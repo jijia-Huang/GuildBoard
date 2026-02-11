@@ -58,3 +58,5 @@ GuildBoard 用驗收清單（criteria checklist）與結構化錯誤引導，讓
 - **`GuildBoard.Spec.md`**：狀態/狀態機、資料模型、工具定義、錯誤格式、範例（可實作規格）
 - **`Architecture.md`**：系統架構（Core、MCP 給前端與 Agent 同一條路，無另建 HTTP API），實作時需一併考慮
 - **`MCP-Setup.md`**：如何安裝、啟動 GuildBoard MCP 並在 Cursor 中啟用（前端與 Agent 皆走此 MCP）
+- **`Frontend-Spec.md`**：前端規格草案（看板、編排、與 Agent 協作；供討論定案後實作）
+- **前端 app**：看板桌面應用位於 `frontend/`，為 Tauri 2 + React + TypeScript；說明與開發指令見 [frontend/README.md](../frontend/README.md)。

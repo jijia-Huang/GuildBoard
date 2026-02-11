@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "guildboard": {
+      "command": "D:\\Conda\\envs\\GPTAction\\Scripts\\guildboard-mcp.exe",
+      "args": [],
+      "env": {
+        "GUILDBOARD_STORE_PATH": "D:\\Tool\\GuildBoard\\guildboard_tasks.json"
+      }
+    }
+  }
+}

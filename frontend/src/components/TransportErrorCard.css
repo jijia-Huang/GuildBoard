@@ -1,0 +1,28 @@
+.gb-transport-error__heading {
+  display: block;
+  margin-bottom: 0.35rem;
+}
+
+.gb-transport-error__message {
+  margin-bottom: 0.5rem;
+}
+
+.gb-transport-error__hint {
+  margin: 0.5rem 0 0 0;
+  font-size: 0.9rem;
+  color: rgba(29, 27, 22, 0.78);
+}
+
+.gb-transport-error .gb-nav__link--inline {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  text-decoration: underline;
+  font: inherit;
+  color: inherit;
+}
+
+.gb-transport-error .gb-nav__link--inline:hover {
+  text-decoration: none;
+}

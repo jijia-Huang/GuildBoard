@@ -1,0 +1,97 @@
+/* Guidance: guild board / task wall style per Frontend-Spec §7 */
+/* Card block, warm palette (parchment/wood/ink), readable body text */
+
+.guidance {
+  --guidance-bg: #f5f0e6;
+  --guidance-border: #8b7355;
+  --guidance-code-bg: #3d2c1f;
+  --guidance-code-fg: #e8e0d5;
+  --guidance-message-fg: #2a2118;
+  --guidance-next-fg: #4a4035;
+  --guidance-dismiss-fg: #5c5248;
+  --guidance-dismiss-hover: #3d2c1f;
+  --guidance-dismiss-fg-hover: #e8e0d5;
+}
+
+.guidance {
+  background: var(--guidance-bg);
+  border: 1px solid var(--guidance-border);
+  border-left-width: 4px;
+  border-left-color: #8b4512;
+  padding: 0.75rem 1rem;
+  margin: 0.5rem 0;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  color: var(--guidance-message-fg);
+}
+
+.guidance__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.guidance__code {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  background: var(--guidance-code-bg);
+  color: var(--guidance-code-fg);
+  padding: 0.2rem 0.5rem;
+  border-radius: 2px;
+  align-self: flex-start;
+}
+
+.guidance__message {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.guidance__next-steps {
+  margin-top: 0.25rem;
+}
+
+.guidance__next-steps-label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--guidance-next-fg);
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.guidance__next-steps-list {
+  margin: 0;
+  padding-left: 1.25rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--guidance-next-fg);
+}
+
+.guidance__next-steps-list li {
+  margin-bottom: 0.15rem;
+}
+
+.guidance__dismiss {
+  align-self: flex-start;
+  margin-top: 0.25rem;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.875rem;
+  color: var(--guidance-dismiss-fg);
+  background: transparent;
+  border: 1px solid var(--guidance-border);
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+.guidance__dismiss:hover {
+  background: var(--guidance-dismiss-hover);
+  color: var(--guidance-dismiss-fg-hover);
+  border-color: var(--guidance-dismiss-hover);
+}
+
+.guidance__dismiss:focus-visible {
+  outline: 2px solid var(--guidance-border);
+  outline-offset: 2px;
+}

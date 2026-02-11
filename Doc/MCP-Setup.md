@@ -164,6 +164,65 @@ Cursor 不支援或不想填 `cwd` 時，改為指定**該虛擬環境裡的 `gu
 
 ---
 
+## 4.5 看板前端（Tauri App）的連線方式
+
+看板 UI 會從 **JSON 設定檔**讀取 MCP 連線方式，**格式與 Cursor 的 mcp.json 相同**（`command`、`args`、`env`），然後由 app 自己 spawn 該指令的進程。
+
+### 設定檔位置與檔名
+
+- **檔名**：`guildboard-mcp.json`
+- **尋找順序**：  
+  1. 若呼叫時有傳入 `configPath`，只讀該路徑。  
+  2. 否則：**執行檔所在目錄** 的 `guildboard-mcp.json`  
+  3. 再否則：**當前工作目錄（cwd）** 的 `guildboard-mcp.json`  
+- **開發時**：在 `frontend/` 下執行 `npm run tauri dev` 時，cwd 通常是 `frontend/`，所以把 `guildboard-mcp.json` 放在 **`frontend/`** 即可（專案已附範例）。
+
+### 設定檔格式（與 Cursor mcp.json 一致）
+
+可任選一種寫法：
+
+**寫法 A：完整 mcp.json 格式（與 Cursor 相同）**
+
+```json
+{
+  "mcpServers": {
+    "guildboard": {
+      "command": "D:\\Conda\\envs\\GPTAction\\Scripts\\guildboard-mcp.exe",
+      "args": [],
+      "env": {
+        "GUILDBOARD_STORE_PATH": "D:\\Tool\\GuildBoard\\guildboard_tasks.json"
+      }
+    }
+  }
+}
+```
+
+**寫法 B：單一 server（只有一個 MCP 時）**
+
+```json
+{
+  "command": "D:\\Conda\\envs\\GPTAction\\Scripts\\guildboard-mcp.exe",
+  "args": [],
+  "env": {
+    "GUILDBOARD_STORE_PATH": "D:\\Tool\\GuildBoard\\guildboard_tasks.json"
+  }
+}
+```
+
+可直接複製 Cursor 裡 `mcpServers.guildboard` 的內容，或把整份 `mcp.json` 存成 `guildboard-mcp.json`（app 會讀 `mcpServers.guildboard`）。
+
+### 行為摘要
+
+| 問題 | 說明 |
+|------|------|
+| **怎麼連接 MCP？** | 一開 app 會呼叫 `connect_mcp`。Rust 端先讀 **`guildboard-mcp.json`**（見上），用裡面的 `command`、`args`、`env` 以 **`Command::new(command).args(args).envs(env)`** spawn 子進程，再把該進程的 stdin/stdout 接上 MCP stdio 並 `initialize()`。 |
+| **怎麼判斷有沒有連上？** | 與先前相同：連線成功會寫入 state，前端用 **`get_mcp_status`** 的 `connected` / `error` 顯示已連線或失敗畫面。 |
+| **要跑什麼指令？** | **完全由設定檔決定**。可與 Cursor 用同一段設定（同一 `command`、`env`），方便共用同一任務檔。 |
+
+若**找不到任何設定檔**，會退回預設：`command = "guildboard-mcp"`、`args = []`、`env = {}`（需 `guildboard-mcp` 在 PATH 上）。
+
+---
+
 ## 5. 提供的工具（與規格對齊）
 
 | 工具名稱 | 說明 |

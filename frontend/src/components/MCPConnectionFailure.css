@@ -1,0 +1,75 @@
+.mcp-connection-failure {
+  max-width: 36rem;
+  margin: 2rem auto;
+  padding: 1.5rem;
+  border: 1px solid #c9a227;
+  border-radius: 8px;
+  background: #fefce8;
+  color: #213547;
+}
+
+.mcp-connection-failure__title {
+  margin: 0 0 0.75rem;
+  font-size: 1.25rem;
+  color: #854d0e;
+}
+
+.mcp-connection-failure__message {
+  margin: 0 0 0.5rem;
+  font-family: ui-monospace, monospace;
+  font-size: 0.9rem;
+  word-break: break-word;
+}
+
+.mcp-connection-failure__hint {
+  margin: 0 0 1rem;
+  font-size: 0.95rem;
+  color: #525252;
+}
+
+.mcp-connection-failure__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.mcp-connection-failure__button {
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+  border: 1px solid #a3a3a3;
+  border-radius: 6px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.mcp-connection-failure__button:hover:not(:disabled) {
+  background: #f5f5f5;
+}
+
+.mcp-connection-failure__button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.mcp-connection-failure__button--primary {
+  border-color: #ca8a04;
+  background: #fef08a;
+}
+
+.mcp-connection-failure__button--primary:hover:not(:disabled) {
+  background: #fde047;
+}
+
+.mcp-connection-failure__doc-ref {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #737373;
+}
+
+.mcp-connection-failure__doc-ref code {
+  padding: 0.1em 0.3em;
+  background: #e5e5e5;
+  border-radius: 4px;
+  font-size: 0.9em;
+}

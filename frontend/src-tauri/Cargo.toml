@@ -1,0 +1,26 @@
+[package]
+name = "guildboard-frontend"
+version = "0.1.0"
+description = "GuildBoard kanban desktop app (Tauri)"
+authors = ["GuildBoard"]
+edition = "2021"
+rust-version = "1.70"
+
+[lib]
+name = "guildboard_frontend_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["protocol-asset"] }
+tauri-plugin-shell = "2"
+tokio = { version = "1", features = ["process", "io-util", "rt", "macros"] }
+mcp_client_rs = "0.1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[features]
+default = ["custom-protocol"]
+custom-protocol = ["tauri/custom-protocol"]
